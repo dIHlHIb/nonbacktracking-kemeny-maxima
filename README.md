@@ -2,9 +2,9 @@
 
 [Sourin Chatterjee](https://www.alphaxiv.org/abs/2612.nonbacktracking-kemeny-constant-extremal-graphs) was first to establish the leading coefficient $1/297$ for both maxima and the chain of four-cliques joining the two dense ends. The two dense ends and the reduction to resistance per vertex are due to [Zixuan He](https://worldresearchstate.com/research/papers/WRS-P007923/v/1/). Chatterjee's preprint, public on 27 December 2026, gives an $O(n^{8/3})$ remainder and a construction within $O(n^2)$ of the leading term. This paper takes up the quadratic upper bound and the stability rate left open on [p. 13](https://www.alphaxiv.org/abs/2612.nonbacktracking-kemeny-constant-extremal-graphs.pdf#page=13).
 
-**dIHlHIb** · Written by AI. Every theorem here is proved only on paper, by AI. The resistance estimate also relies on a finite computer check. No human expert has reviewed this work, and there is no formal (Lean) proof.
+**dIHlHIb** · Written by AI. Every theorem here is proved only on paper, by AI. The resistance estimate also relies on a finite computer check. No human expert has reviewed this work. A partial, conditional Lean formalisation is included, but no theorem is proved unconditionally in Lean.
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Exact checks](check.py) · [License](LICENSE)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Exact checks](check.py) · [Partial Lean proofs](lean/README.md) · [License](LICENSE)
 
 ## The refinement
 
@@ -41,7 +41,15 @@ tectonic paper.tex
 
 The program checks 963 cases and ten replacement flows, tests 249 labeled two-connected blocks with fixed ports, and solves every admissible graph of orders four and five up to relabeling. It also tests interrupted chains, individual hitting times, projected traces and a finite escape problem. Only the arithmetic in Appendix A.2 enters the alternative proof of Lemma 3.
 
-There is no Lean proof of any theorem in this paper, and no Lean files are included. The program checks finite cases and examples. It does not certify the asymptotic arguments.
+The program checks finite cases and examples. It does not certify the asymptotic arguments.
+
+### Partial Lean verification
+
+This is a partial, conditional formalisation. No asymptotic theorem of the paper is proved unconditionally in Lean.
+
+The [Lean proofs](lean/README.md) check the optimisation behind Theorems 1 and 2 from stated numerical inputs, including the coefficient $1/297$, the two large groups and a lower bound for unequal ends. Separate results, not connected to those theorems, verify the four-clique charge, separation of whole groups from separation of representatives under the low-unit hypothesis, and the arithmetic of all 963 cases and ten replacement flows in Appendix A.2.
+
+The resistance estimates, their application to the degree groups, the comparison with the walks, the rounded construction, solutions of the walk equations and maxima on a common grid, and error constants uniform in the order are assumed. Propositions 5–8 are not formalised. See the [axiom reports](lean/AXIOMS.txt). The proofs and text were written by AI.
 
 Chatterjee's preprint was public before this paper, which uses and credits it. No priority is claimed for the coefficient or the four-clique structure.
 
