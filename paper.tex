@@ -1,0 +1,503 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=1.02in,bottom=1.02in,headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor}
+\definecolor{ink}{RGB}{20,57,86}
+\definecolor{link}{RGB}{0,89,105}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link]{hyperref}
+\hypersetup{pdftitle={Quadratic error and stability for nonbacktracking Kemeny maxima},pdfauthor={dIHlHIb}}
+\urlstyle{same}
+\makeatletter
+\def\ps@paper{\def\@oddfoot{}\def\@evenfoot{}%
+\def\@oddhead{\small\color{ink}dIHlHIb \quad / \quad Nonbacktracking Kemeny maxima\hfil\thepage}%
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\linespread{1.055}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\pagehead}[1]{\clearpage\section*{\color{ink}#1}}
+\newcommand{\lead}[1]{\textbf{\textcolor{ink}{#1}}}
+\newcommand{\KE}{K_E}
+\newcommand{\KV}{K_V}
+\newcommand{\KT}{K_T}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\ind}{\mathrm{1}}
+\newcommand{\End}{\hfill\textcolor{ink}{\rule{5pt}{5pt}}}
+\newcommand{\refC}{\hyperlink{C}{[C]}}
+\newcommand{\refH}{\hyperlink{H}{[H]}}
+\DeclareMathSizes{10.95}{10.95}{8}{7}
+\newcommand{\unitdrawing}{%
+ \color{ink}
+ \qbezier(0,0)(8,8)(16,16)\qbezier(16,16)(24,8)(32,0)
+ \qbezier(0,0)(8,-8)(16,-16)\qbezier(16,-16)(24,-8)(32,0)
+ \put(0,0){\line(1,0){32}}\put(16,-16){\line(0,1){32}}
+ \put(16,16){\circle*{4}}\put(16,-16){\circle*{4}}
+ \put(0,0){\circle*{5}}\put(32,0){\circle*{5}}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\LARGE\bfseries Quadratic error and stability for\\[3pt] nonbacktracking Kemeny maxima\par}
+\vspace{4pt}
+{\large dIHlHIb}\hfill{\small Written by AI. No human expert review. No formal proof.}
+
+\vspace{4pt}
+\hrule
+\vspace{6pt}
+\textbf{Sourin Chatterjee} \refC\ was first to establish the coefficient $1/297$ for both maxima and the four-clique chain in nearly extremal graphs. The two dense ends were found earlier by Zixuan He \refH. Chatterjee's preprint, public on 27 December 2026, gives an $O(n^{8/3})$ remainder and shows that the two ends, of order $n/3+o(n)$, are joined by $n/12+o(n)$ four-cliques between chosen representatives. The construction there already attains the leading term within $O(n^2)$. We address the upper error and the stability question left open on p.~13.
+
+\lead{Abstract.} We reduce the upper error to $O(n^2)$ by using the resistance lost outside the four-cliques to bound the total degree omitted from the optimization. A single estimate compares the normalized deficit with the squared errors in the sizes of the two ends, the density of missing edges and the proportion of unused vertices. The bridges separate the entire end sets. The estimate works in both directions and allows interruptions in the chain. For stationary starts we prove a strict hitting-time comparison at each target. We establish the linear order of the largest vertex trace gap and compare escape probabilities on infinite graphs.
+
+\section*{\color{ink}1 \quad The two maxima}
+
+Take a finite connected simple undirected graph $G$ of order $n\ge4$, of minimum degree at least two, other than a cycle. Write $d_v$ for its degrees, $D=\sum_v d_v$ and $\pi_v=d_v/D$. From an arc $(u,v)$ the walk chooses $(v,w)$ uniformly over $w\sim v$, $w\ne u$. We count a hit at time zero.
+
+For $\KE$ the initial and target arcs are independent and uniform. For $\KV$ the initial and target vertices are independent with law $\pi$, and the first step is uniform over all neighbors. In each case take the expected time to the first hit. Write $M_E(n),M_V(n)$ for the respective maxima. For the two definitions see [E, B]. Our conventions agree with \refC, Definition 1, and [L, \S2].
+
+\lead{Theorem 1.} For $i=E,V$ there is an absolute constant $C$ such that
+\[
+       n^3/297-Cn^2\le M_i(n)\le n^3/297+Cn^2.
+\]
+Moreover $M_E(n)-M_V(n)=2n^2/9+O(n^{3/2})$.
+
+The last assertion compares maxima even if they occur on different graphs. It does not determine the individual quadratic coefficients or the exact maximizing graphs.
+
+Li, Sun and Yang [L, \S6] asked for the leading asymptotics and extremal families. Zixuan He \refH, Theorems 2--3, had reduced the leading coefficient to a resistance problem and given a two-core criterion in terms of resistance. Chatterjee \refC, Theorems 2, 4 and 8, determined the coefficient and the four-clique structure. Our main estimate is the quantitative equivalence on the next page.
+
+\pagehead{2 \quad A two-sided stability estimate}
+
+Call an induced $K_4$ a \emph{unit} if exactly two edges leave it, both are bridges, and their endpoints in the clique are distinct. A \emph{configuration} consists of nonempty disjoint sets $A,B$ and $q$ vertex-disjoint units outside them. Deleting either bridge of each unit must separate every vertex of $A$ from every vertex of $B$. Allow $q=0$. Write
+\[
+ a=|A|,\quad b=|B|,\quad \ell=n-a-b-4q,\qquad
+ m_0=\binom a2+\binom b2-|E(G[A])|-|E(G[B])|.
+\]
+Measure the error of the configuration by
+\[
+ F=\left(\frac an-\frac13\right)^2+\left(\frac bn-\frac13\right)^2
+       +\frac{m_0}{n^2}+\frac{\ell}{n}.
+\]
+The count $q$ is then determined by $a,b,\ell$. Let $F_*(G)$ be the minimum of $F$ over configurations. The minimum exists by finiteness.
+
+\lead{Theorem 2.} For either $K=\KE$ or $K=\KV$, with absolute comparison constants,
+\[
+ \boxed{\displaystyle\quad
+ \frac1n+\frac{M_i(n)-K(G)}{n^3}\ \asymp\ \frac1n+F_*(G) \quad}                 \tag{1}
+\]
+where $i$ corresponds to $K$. Thus $K/n^3\to1/297$ if and only if there are configurations with $a,b=n/3+o(n)$, $m_0=o(n^2)$ and $q=n/12+o(n)$.
+
+In particular, set $\eta=1/n+\max(0,1/297-K/n^3)$. If $\eta$ is small we can achieve
+\[
+ |a-n/3|+|b-n/3|+|q-n/12|=O(\sqrt{\eta}\,n),\qquad
+ m_0=O(\eta n^2),\qquad \ell=O(\eta n).
+\]
+At distance $O(n^2)$ from the maximum these errors are respectively $O(\sqrt n)$, $O(n)$ and $O(1)$. Conversely, those three rates suffice for distance $O(n^2)$.
+
+\lead{What follows already from \refC.} Definition 3 and Theorem 4 on p.~2 specify representatives and permit interruptions. Qualitative set separation follows with a short extra step from the proof. In \S6.2 and Step 2 on p.~13 the two sets have resistance diameters at most $\varepsilon n+6=o(n)$, since each vertex is within three steps of a center. Each intervening unit costs $8/11$ in resistance. Thus vertices of the first set can lie beyond only $o(n)$ initial units, uniformly, and likewise at the other end. Dropping those end units separates the sets. The substantive strengthening in (1) is the rate, including control of $\ell$.
+
+Zixuan He \refH\ already gives a converse using resistance between dense cores. Here a count of separating units suffices, with a bound on the deficit even when the end sizes are unequal.
+
+\pagehead{3 \quad Resistance outside the high-degree vertices}
+
+Put $r(d)=1/2-1/d$, $r_v=r(d_v)$ and $\rho_{uv}=r_u+r_v$. For zero-sum demand $b$, let $\EE_\rho(b)$ be the minimum of $\sum_e\rho_e j_e^2$ over currents of outward divergence $b$. Write $e_x$ for a coordinate vector. Define
+\[
+ R(x,y)=\EE_\rho(e_x-e_y),\quad
+ W=\frac1D\sum_{x<y}d_xd_y R(x,y),\qquad \beta=\frac2{11},\quad \delta=\frac1{20000}.
+\]
+The network is that of \refH\ and \refC. Sections 7--9 give $\KV=W+O(n)$ and $\KE=W+D+O(n)$. Until then we work with $W$.
+
+Zero-resistance edges form a forest, since a cycle of degree-two vertices would be a component. Thus the form is positive definite on divergence-free currents. At the unique minimum, orthogonality to those currents gives $\rho_{uv}j_{uv}=V_u-V_v$ for a potential $V$. Conversely these equations suffice. The solution is linear in $b$ up to a potential constant, and $\EE_\rho(b)=b^TV$. Contracting zero edges gives the usual potential maximum principle. In particular $R$ satisfies the triangle inequality. In expanding the energy of $(e_x-e_y)+(e_y-e_z)$ the cross term is nonpositive because $y$ minimizes the first potential.
+
+\lead{Lemma 3.} For distinct $s,t$ there exist $q$ disjoint units separating them with
+\[
+             R(s,t)\le \beta n-\delta(n-4q)+O(1).                         \tag{2}
+\]
+
+\lead{Proof from Chatterjee's gap lemma.} Delete the bridges separating $s,t$, obtaining pieces in series. Give the two outer terminals one fictitious external incidence each. This only increases resistances. Each piece is now a block in the sense of \refC, Definition 6, with no bridge separating its terminals. Indeed such a bridge would have separated $s,t$ in the original graph. Charge its internal effective resistance plus the half-resistances at both terminals. These charges cover the actual resistance by the series law, even for coincident terminals. By \refC, Lemma 19, p.~9 (computer-assisted), the charge per vertex is at most $\beta-0.0006$ except for a four-clique with distinct terminals. Such a clique costs $8/11$. Every internal exception is a separating unit, since only the two deleted bridges can leave that piece. At most two exceptions touch the outer terminals, giving (2). Appendix A gives another proof using a smaller finite calculation on a different class of blocks. \End
+
+\lead{High degrees.} Fix $\varepsilon>0$ small and call vertices with $d_v\ge\varepsilon n$ high. Write $S$ for their number. Group them by chaining high vertices at graph distance at most two. Representatives of distinct groups have disjoint closed neighborhoods. The same holds for alternate vertices of a shortest chain in one group. Hence there are at most $1/\varepsilon$ groups, each of graph diameter at most $4/\varepsilon$ measured in $G$.
+
+\pagehead{4 \quad Removing high vertices at bounded cost}
+
+\lead{Lemma 4.} For $s\ne t$ and $n$ sufficiently large there exist $q$ disjoint separating units made of low vertices such that
+\[
+ B=n-S-4q,\qquad R(s,t)\le\beta(n-S)-\delta B+O_\varepsilon(1).             \tag{3}
+\]
+Here $B$ counts low vertices outside the chosen units. In Sections 4--5 it denotes a number, separate from the name of an end set.
+
+\lead{Proof.} We use voltage ranges as in \refH, p.~5 and Appendix B. We need bounded loss for a fixed threshold, and we must retain the units in (2). Let $V$ be the unit-current potential from $s$ to $t$ and put $R=R(s,t)$. Every edge drop has magnitude at most one. Indeed the current on an edge with positive drop is at most one by summing across a cut at an intermediate potential, and $\rho_e\le1$.
+
+For every group mark the interval of its potentials, including a margin of two on either side. The union has length at most $a_\varepsilon=(4/\varepsilon+4)/\varepsilon$. Map a voltage $x$ to $x$ minus the length of the union below $x$. This nondecreasing contraction is constant on each marked interval.
+
+Replace each group by a triangle. For each low vertex with a neighbor in that group, join it once to each of two distinct vertices of the triangle. Retain all low-low edges. The result is simple and connected with minimum degree at least two, since each low vertex affected has at least two new neighbors. Assign each triangle the common compressed voltage of its group and each low vertex its compressed voltage.
+
+All new edges have drop zero. Every old edge at a low vertex whose degree changed also has drop zero, by the two-step margin. Other old edges have unchanged resistances and no larger absolute drop. Thus every zero-resistance edge has zero drop and the sum of squared drops divided by positive resistances is at most $R$.
+
+If $R\le a_\varepsilon$ take $q=0$. Otherwise the terminal images have drop at least $R-a_\varepsilon>0$. Pair the new voltage with any unit flow between them. Cauchy--Schwarz gives new resistance at least $(R-a_\varepsilon)^2/R\ge R-2a_\varepsilon$. In particular the new graph cannot be a cycle.
+
+Apply (2) to this graph of order $n-S+O_\varepsilon(1)$. Discard units meeting replacement triangles, at most $3/\varepsilon$ by disjointness. Every new edge lies on a triangle, so no new edge can be a boundary bridge of a surviving unit. Thus each surviving unit has exactly its old incidences. A path bypassing one of its bridges in $G$ would give a walk bypassing that bridge in the new graph, by routing through the connected triangles. The surviving units therefore separate $s,t$ in $G$. Substitution in (2) proves (3). \End
+
+\pagehead{5 \quad Bounding the omitted degree weight}
+
+For group $i$ let $s_i$ be its order and $w_i$ its degree sum. Put
+\[
+ h_i=\min(w_i,s_i^2),\quad y_i=\sqrt{h_i},\quad T=\sum_i y_i\le S,\quad
+ J=\frac{\sum_{i<j}h_i h_j}{D}.
+\]
+Let $L$ be the total degree of low vertices and let $R_*=\max_{x,y}R(x,y)\le n$. There is no edge between different groups. Hence $\sum_i(w_i-h_i)\le L$ by counting edges to low vertices.
+
+Delete the low weights and multiply the degree of each vertex of group $i$ by $h_i/w_i$, keeping the denominator $D$. Write $W'$ for the resulting sum over pairs in distinct groups. Removing weight $a$ decreases the sum by at most $aR_*$, since the other weights total at most $D$. Within each group the resistance is $O_\varepsilon(1)$. Thus
+\[
+ 0\le W-W'\le 2LR_*+O_\varepsilon(n^2),\qquad W'\le R_*J.                \tag{4}
+\]
+If $T>0$ set $x_i=y_i/T$ and $u=\sum_i x_i^2$. Using $D\ge\sum_i h_i$ and Jensen's inequality for the cube with probabilities $x_i$ gives
+\[
+ J\le\frac{T^2}{2}\left(u-\frac{\sum_i x_i^4}{u}\right)
+   \le\frac{T^2}{2}(u-u^2)\le T^2/8\le S^2/8.                           \tag{5}
+\]
+For $T=0$ we have $J=0$. The last bound is the mass inequality in \refH\ and \refC. We will use the losses in all the intermediate bounds.
+
+\lead{The quadratic error.} Take $\varepsilon=\delta/10000$ once and for all. Apply (3) to a maximizing pair for $R_*$. A unit has degrees $4,4,3,3$. Consequently
+\[
+                         L\le4n+\varepsilon n B.                         \tag{6}
+\]
+The remaining $B$ low vertices account for the term $-\delta B$ in (3). This lets us keep $\varepsilon$ fixed. Simply bounding $L$ by $\varepsilon n^2$ would cost order $\varepsilon n^3$ in (4).
+
+We may suppose $W\ge n^3/400$. Otherwise the upper estimate is immediate. From (4), (6) and $R_*\le n$ we get $J\ge n^2/500$ for all sufficiently large $n$. In (4) the cost $2LR_*$ is at most $8n^2+2\varepsilon n^2 B$. Hence (3) gives
+\[
+ W\le\beta(n-S)J-\frac{\delta}{1000}n^2 B+O(n^2)
+ \le\frac{\beta}{8}(n-S)S^2+O(n^2)\le\frac{n^3}{297}+O(n^2).            \tag{7}
+\]
+The constants are absolute because the threshold is fixed. This proves the upper estimate of Theorem 1 given the comparisons in Sections 7--9.
+
+\pagehead{6 \quad Necessity and the converse}
+
+\lead{Necessity.} Let $\eta$ be as in Section 2 and assume it is sufficiently small. Then $1/n\le\eta$ and $W\ge n^3/297-O(\eta n^3)$. Apply (7) and the identity
+$4/27-(1-z)z^2=(z-2/3)^2(z+1/3)$ with $z=S/n$. All three losses are nonnegative, so
+\[
+ B=O(\eta n),\qquad S=2n/3+O(\sqrt{\eta}\,n),\qquad S^2/8-J=O(\eta n^2).
+\]
+For the last estimate use $n-S\asymp n$. Equation (6) now gives $L=O(\eta n^2)$.
+
+Each loss in (5) is $O(\eta n^2)$. Thus $S-T=O(\eta n)$, $u=1/2+O(\sqrt\eta)$ and
+\[
+ \sum_i x_i(x_i-u)^2(x_i+2u)=\sum_i x_i^4-u^3=O(\eta).
+\]
+Since $u$ stays bounded away from zero, $\sum_i x_i(x_i-1/2)^2=O(\eta)$. The total mass outside $(2/5,3/5)$ is $O(\eta)$. Exactly two coordinates lie in that interval, each $1/2+O(\sqrt\eta)$. Since $\sum_i(s_i-y_i)=O(\eta n)$, the corresponding groups have sizes $n/3+O(\sqrt\eta\,n)$ and the remaining high vertices number $O(\eta n)$. Each large group misses $O(\eta n^2)$ edges, since $s_i^2-h_i=O(\eta n^2)$ and at most $L$ incidences leave it.
+
+Choose representatives of these two groups and let $R_0$ be their resistance. By (3)--(5) and (7),
+\[
+ W'\ge n^3/297-O(\eta n^3),\qquad
+ 0\le R_*J-W'=O(\eta n^3),\qquad R_*\ge\beta(n-S)-O(\eta n).
+\]
+Indeed $\beta(n-S)J\le n^3/297$ and $J\asymp n^2$. In the middle difference each pair contributes its reduced weight times $R_*-R(x,y)$. The two large groups have joint weight $h_1h_2/D\asymp n^2$ and all their cross resistances differ from $R_0$ by $O_\varepsilon(1)$ by the triangle inequality. Hence $R_0\ge\beta(n-S)-O(\eta n)$.
+
+Use (3) again, now for these representatives. It gives $n-S-4q=O(\eta n)$. Every resulting bridge separates the entire groups. Indeed a path of length at most two between high vertices cannot use a boundary bridge. Its low port would have to be the middle vertex, yet it has only one neighbor outside its low unit. This argument applies at every step of a chain defining a group. Taking the large groups as the end sets gives $\ell=O(\eta n)$ and $F_*=O(\eta)$.
+
+For $\eta$ bounded below the last assertion follows from any configuration with $q=0$, after enlarging the constant. This proves the required uniform necessity estimate.
+
+\clearpage
+\section*{\color{ink}6.1 \quad A lower bound from any configuration}
+
+\lead{The unit cost.} At distinct ports of a unit the half-resistances are $1/4$, and at the other vertices they are $1/6$. By symmetry the latter two are equipotential. The direct edge has resistance $1/2$ and the two parallel alternatives each have resistance $5/6$. Thus the internal resistance is $5/22$ and the total cost including the two port halves is $8/11$, as in \refC, p.~9. Every unit flow from a vertex of $A$ to a vertex of $B$ must pay this cost in each unit. The two halves of a shared bridge are counted separately.
+
+\lead{Sufficiency.} Fix a configuration with $F$ small, write $x=a/n$, $y=b/n$ and $e=1/n+m_0/n^2+\ell/n$. Then $4q/n=1-x-y-\ell/n$ is bounded away from zero. In particular no edge joins the sets. Edges meeting the $\ell$ unused vertices contribute at most $2n\ell$ incidences, and edges incident to units contribute $O(n)$. With $\vol(A)=\sum_{v\in A}d_v$ we obtain
+\[
+ \frac{\vol(A)}{n^2}=x^2+O(e),\quad
+ \frac{\vol(B)}{n^2}=y^2+O(e),\quad \frac D{n^2}=x^2+y^2+O(e).
+\]
+The cross pairs alone give
+\[
+ \frac{W}{n^3}\ge\frac{\vol(A)\vol(B)}{Dn^3}\,\frac{8q}{11}
+ \ge \beta(1-x-y)\frac{x^2y^2}{x^2+y^2}-O(e).
+\]
+The displayed function of $x,y$ has value $1/297$ and zero gradient at $(1/3,1/3)$. Its second derivatives are bounded nearby. Taylor's formula therefore gives
+$K/n^3\ge 1/297-O(1/n+F)$. For larger $F$ this follows from $K\ge0$.
+
+Take $\lfloor n/12\rfloor$ units in series between two cliques splitting the remaining vertices as evenly as possible, with one bridge at every join. This is Chatterjee's construction up to rounding \refC, \S7. It has $F=O(n^{-2})$, giving the lower estimate of Theorem 1. Thus $\eta\asymp 1/n+(M_i-K)/n^3$ by the two bounds on the maximum. Minimizing the preceding lower bound and combining it with necessity proves (1).
+
+\lead{Difference of maxima.} A maximizer of either mean has $\eta=O(1/n)$. The volume estimates yield $D=2n^2/9+O(n^{3/2})$ there. By Sections 7--9,
+$\KE-\KV=D+O(n)$. Evaluating this difference at a vertex maximizer bounds $M_E-M_V$ from below, and at an arc maximizer bounds it from above. This finishes Theorem 1. \End
+
+\pagehead{6.2 \quad What the bridges force}
+
+\lead{Interruptions.} The units of a configuration occur in a common order from $A$ to $B$ because their boundary edges are bridges. Call a sequence of consecutive units a run if every consecutive pair shares a bridge. A gap between runs uses at least one vertex outside the end sets and all counted units, as seen by following a simple path from $A$ to $B$. Distinct gaps use distinct vertices. Thus if $q>0$ some run has at least $q/(\ell+1)$ units. In particular distance $O(n^2)$ from the maximum forces a run of length $\Omega(n)$.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(294,47)(0,-23)
+\put(9,0){\makebox(0,0){$A$}}\put(285,0){\makebox(0,0){$B$}}
+{\color{link}\linethickness{0.95pt}
+\put(19,0){\line(1,0){20}}\put(71,0){\line(1,0){18}}
+\put(121,0){\line(1,0){52}}\put(205,0){\line(1,0){18}}\put(255,0){\line(1,0){20}}}
+\put(39,0){\unitdrawing}\put(89,0){\unitdrawing}
+\put(173,0){\unitdrawing}\put(223,0){\unitdrawing}
+{\color{link}\put(147,0){\circle*{6}}}
+\end{picture}
+
+{\small Two runs of two units. The extra vertex in the middle interrupts the chain.}
+\end{center}
+
+At leading order a linear run need not exist. Join cliques of order $4j^2$ through $j^2$ units and subdivide the bridge after every $j$th unit except the last. There are $j-1$ extra vertices. Equation (1) gives asymptotic extremality, yet the longest run has length $j$.
+
+\lead{Why the converse uses sets.} The conditions of \refC, Theorem 4, as stated do not suffice for a converse. Join cliques $C_1,C_2$ of order $4j$ by a single bridge. From $C_2$ run a chain of $j$ units ending at a triangle, with bridges at all joins. Take $A=C_1$ and $B=C_2\cup\{y\}$ with $y$ in the triangle. The sizes, densities and outside-edge count satisfy Theorem 4, and the chain separates any $x\in A$ from $y$. But both cliques lie on the same side. Only $O(n)$ degree weight is outside the cliques, and $R\le3$ between any two clique vertices. Hence $W=O(n^2)$ and both means are $O(n^2)$. This example explains why it matters that the sets in Chatterjee's \emph{proof} also have small resistance diameter.
+
+\lead{Why the size error is squared.} Consider $n=12j$, $q=j$ and complete ends of orders $4j+t$ and $4j-t$, with $t=o(n)$. Set $h=t/n$. Pairs meeting the units contribute $O(n^2)$ to $W$, and pairs inside either end also contribute $O(n^2)$. Every cross resistance is $8q/11+O(1)$ by using the clique edges to reach the ports. Consequently
+\[
+ \frac{K}{n^3}=\frac{\beta}{3}
+        \frac{(1/9-h^2)^2}{2(1/9+h^2)}+O(1/n)
+ =\frac1{297}-\frac{\beta}{2}h^2+O(h^4+1/n).
+\]
+When $|t|/\sqrt n\to\infty$ and $|t|/n\to0$, this gives a loss asymptotic to $\beta n t^2/2$ from the maximum.
+
+\pagehead{7 \quad Hitting a fixed target}
+
+Let $P$ act on arc functions, writing $f_{vu}$ for the value when at $v$ after $u$. The chain is doubly stochastic and irreducible. Indeed, deleting an edge leaves a cycle in the component of each endpoint. For a bridge this follows by counting leaves in a tree, and otherwise by $|E|\ge n+1$. A detour to a cycle, around it and back permits reversal. This proves irreducibility by connectivity. Allowing a uniform next step including reversal at selected vertices preserves both properties.
+
+Write $c_v=1/d_v$ except at such reset vertices, where $c_v=0$, and put $a_v=1-c_v$, $r_v=1/2-c_v$ for this section. For mean-zero data $g$ solve $(I-P)f=g$ modulo constants, using the chosen transitions. Put $j_{vu}=f_{vu}-f_{uv}$ and $U_v=d_v^{-1}\sum_{u\sim v}f_{uv}$. Then
+\[
+ f_{vu}=U_v+a_vg_{vu}+c_vj_{vu},\qquad
+ \sum_{u\sim v}j_{vu}=\sum_{u\sim v}g_{vu}.                                  \tag{8}
+\]
+Indeed $(d_v-1)(f_{vu}-g_{vu})=d_vU_v-f_{uv}$ without a reset, and $f_{vu}=U_v+g_{vu}$ with one. Subtracting the reverse equation gives
+\[
+ (r_v+r_u)j_{vu}=U_v-U_u+a_vg_{vu}-a_ug_{uv}.                              \tag{9}
+\]
+Use $\ind$ for the all-ones vector and $\ind_{v=t}$ for an indicator. For $g_{vu}=b_v$ with $\sum_vd_v b_v=0$ the potential is $V_v=U_v+a_v b_v$, the demand is $(d_vb_v)_v$ and the head average of $f$ is $V_v+c_v b_v$. Indeed this average is $U_v+b_v$ by the divergence identity.
+
+\lead{Target formula.} Reset only at $t$, calling the resulting resistances $\rho^t$. Take $b_v=1-D\ind_{v=t}/d_t$, $w^t=d-D e_t$. All values of $f$ at $t$ are equal. Set them to zero. Off $t$ these are precisely the first-hit equations, since what happens after hitting $t$ is immaterial. A uniform previous neighbor induces a uniform first step. Thus the mean $H_t$ from the law $\pi$ is
+\[
+ H_t=\frac{\EE_{\rho^t}(w^t)+n-1}{D}.                                      \tag{10}
+\]
+Indeed weight the head averages by $d_v b_v/D$. The target term vanishes, the potential gives $(w^t)^TV/D$, and $\sum_v d_v c_v b_v^2=n-1$. This reset calculation is also in \refH, Appendix A.
+
+For independent $s,t$ of law $\pi$, the demands have mean zero and $w^s-w^t=D(e_t-e_s)$. Quadraticity gives $\sum_t\pi_t\EE_\rho(w^t)/D=W$. Here $\rho$ again denotes the original resistances.
+
+\pagehead{8 \quad Strict comparison and the projected trace}
+
+\lead{Proposition 5.} For every $t$, $H_t<H_t^{\rm sr}$, where the latter mean uses simple random walk from the same initial law. In particular $\KV$ is strictly below the simple-walk Kemeny constant.
+
+\lead{Proof.} Resetting everywhere gives $D H_t^{\rm sr}=\EE_1(w^t)$. Test its minimizing flow in (10). At every $v\ne t$ the energy saving is
+\[
+              \frac1{d_v}\sum_{u\sim v}j_{vu}^2\ge
+              \left(\frac1{d_v}\sum_{u\sim v}j_{vu}\right)^2=1.
+\]
+Equality throughout would require outward current one at both ends of an edge off $t$. Such an edge exists by the minimum degree assumption. Thus the saving exceeds $n-1$. \End
+
+This answers [B, Question 4] on the stated class. On a cycle the two stationary-start means are $(n-1)/2$ and $(n^2-1)/6$ by averaging $n/2$ and $i(n-i)$ over nonzero offsets $i$, with zero at the target. The strict inequality holds there too. A fixed starting vertex can reverse the comparison. On cycles $(0,1,2,3,4,5)$ and $(2,6,7,8,9,10,11,12,13)$ sharing vertex 2, the means from 0 to 1 are $49/6$ and $8$ respectively.
+
+Neal's variance comparison [N, Theorem 2] also gives a weak inequality. With a reset at $t$, the centered head observable $b$ of Section 7 has stationary inner product $H_t$ with its Poisson solution. Its asymptotic variance is $2H_t-\langle b,b\rangle_\pi$ by the martingale decomposition. Neal's off-diagonal increase applies at every vertex except the reset, where the kernel is unchanged. The current argument above proves strictness.
+
+\lead{The projection.} Return to the original arc chain and write $Z=(I-P+\Pi)^{-1}$ where $\Pi$ has all entries $1/D$. Let $N,T$ be the arc-by-vertex indicators of heads and tails. Set
+\[
+ M=\operatorname{diag}(1/d_v) N^T ZN,\qquad \KT=\tr M-1.
+\]
+This agrees with the tail projection of [B, Definition 3.6], since $PT=N$, $P^TN=T$ and $PZ=ZP$ give $N^T ZN=T^T ZT$. For $b=\ind-e_t/\pi_t$, use (8)--(9) without resets to get
+\[
+ \langle b,Mb\rangle_\pi=\frac{\EE_\rho(w^t)+\sum_v d_v c_v b_v^2}{D}.
+\]
+Averaging over $t$ takes the trace minus one, by expanding and using $M\ind=\ind$. Since $\sum_t\pi_t b_v^2=1/\pi_v-1$, this gives
+\[
+                        \KT=W+\sum_v\frac1{d_v}-\frac nD.                 \tag{11}
+\]
+Chatterjee explicitly sets this projected quantity aside on p.~2. Its discrepancy from the hitting-time definition is the subject of [B, Question 3].
+
+\pagehead{8.1 \quad The size of the trace gap}
+
+\lead{Proposition 6.} On the finite graph class of Section 1,
+\[
+ 0\le\KV-\KT\le\sum_t(1-\pi_t)^2(1-1/d_t)<n,\qquad
+ 0\le\KV-W\le n+(n-1)/D.
+\]
+There are graphs of every sufficiently large order with $\KV-\KT\ge(1/2-o(1))n$.
+
+\lead{Proof.} Let $\Delta_t=\EE_{\rho^t}(w^t)-\EE_\rho(w^t)$. The reset adds $1/d_t$ to each resistance incident to $t$. Testing the new flow in the old network and the old flow in the new one gives
+\[
+       \frac{(D-d_t)^2}{d_t^2}\le\Delta_t\le\frac{(D-d_t)^2}{d_t}.         \tag{12}
+\]
+For the lower bound use Cauchy--Schwarz at the sink. For the upper bound the old incident currents all enter the sink and have absolute sum $D-d_t$. For positive resistances this follows by the minimum principle, since all other demands are positive. Add a common positive resistance and let it decrease to zero. The minimizing current depends continuously on the coefficients by invertibility on the cycle space, giving the same assertion for zero edges.
+
+Equation (10) and averaging yield the comparison with $W$ from \refH, Theorem 2. For the gap, the unreset projection on the preceding page includes $(n-1)/D$ from $v\ne t$ and the lower endpoint of (12) divided by $D$ from $v=t$. Thus
+\[
+ \KV-\KT=\sum_t\frac{d_t}{D^2}
+        \left(\Delta_t-\frac{(D-d_t)^2}{d_t^2}\right).
+\]
+Substitution gives the claimed bounds. Nonnegativity already follows from the return-time identity in [O].
+
+Join a clique of order $\lfloor n^{3/4}\rfloor$ and a triangle by a path with every remaining vertex internal. For an internal target $t$, let $x,y$ be the sums of the original degrees on the two sides of $G-t$, clique side first. Conservation fixes the two incoming currents at $x,y$ in both networks. The added energy is precisely $(x^2+y^2)/2$, since these currents are fixed for every feasible flow. As $x+y=D-2$, the contribution to the gap is
+\[
+                  \frac{(x-y)^2}{2D^2}=\frac12+o(1)
+\]
+uniformly, because $y=O(n)$ and $D\asymp n^{3/2}$. There are $n-o(n)$ such targets, and all other contributions are nonnegative. \End
+
+For example, join a five-clique to a triangle through three internal vertices. Here $D=34$. In order from the clique the differences $x-y$ are $10,14,18$. Direct arc calculations give weighted contributions $25/578,49/578,81/578$.
+
+\pagehead{9 \quad The directed-edge correction}
+
+\lead{Proposition 7.} Uniformly over the graphs in Section 1,
+\[
+                           \KE=W+D+O(n).
+\]
+Chatterjee \refC, Lemma 5, gives an exact formula with edge nodes. Zixuan He \refH, Theorem 2, compares $\KE$ with the vertex sum $W$ to error $O(D)$. We isolate the $D$ term in the vertex normalization.
+
+\lead{Proof.} For arcs $i,j$ the mean first-hit time is $D(Z_{jj}-Z_{ij})$. This is zero at $j$ and solves the first-step equations elsewhere by $(I-P)Z=I-\Pi$. Hence $\KE=\tr Z-1$. Split the mean-zero arc space into centered head functions and functions of sum zero at each head. The first diagonal block has trace $\KT$ by the definition of $M$.
+
+Orient the undirected edges once. Let $L$ be the vertex-by-edge incidence matrix with positive entry at the initial endpoint. Let $J$ lift a current on $vu$ to signed entries at the indices $vu,uv$ of (8), with positive sign at $vu$ for orientation from $v$ to $u$. Thus summing the lifted entries at each head gives $Lj$. Write $C$ for the inverse of the resistance form restricted to $\ker L$, extended by zero on its orthogonal complement. Explicitly, for a basis matrix $U$ of $\ker L$,
+\[
+                       C=U(U^T\operatorname{diag}(\rho)U)^{-1}U^T.
+\]
+For data $g$ on the second subspace, $Lj=0$ by (8). Pairing (9) with all divergence-free currents removes the potential and gives $j=CJ^T a g$, where $a,c$ act by their head values. With $Q=I-N\operatorname{diag}(1/d_v)N^T$ the projection onto this subspace, (8) gives the compressed solution map $Q(a+cJCJ^Ta)Q$. Its trace yields
+\[
+ \KE=\KT+\sum_v(d_v-1)a_v+
+               \sum_{uv\in E}(a_uc_u+a_vc_v)C_{uv,uv}.                    \tag{13}
+\]
+Indeed the subtracted part in $J^TaQcJ$ is $L^T\operatorname{diag}(a_vc_v/d_v)L$, which vanishes against $C$.
+
+By Cauchy--Schwarz for the resistance inner product on $\ker L$, $C_{ee}$ is the maximum of $j_e^2$ at energy at most one and zero divergence. Along the chain through $e$ with internal vertices of degree two the current has constant magnitude. Both ends have degree at least three, possibly at the same vertex. Their two incidences cost at least $2j_e^2/6$. Thus $C_{ee}\le3$, and the last sum is at most $3\sum_v d_v c_v=3n$. Now use (11) and $\sum_v(d_v-1)a_v=D-2n+\sum_v1/d_v$. \End
+
+\pagehead{10 \quad Escape and recurrence}
+
+Let $G$ now be infinite, connected, locally finite and simple. Force reversal at a leaf. From an arbitrary root $o$ take a uniform first step. Write $p_N,p_S$ for the probabilities of hitting the sphere of radius $m\ge1$ before a positive return to $o$, for the nonbacktracking and simple walks respectively.
+
+\lead{Proposition 8.} If every simple path consisting of degree-two vertices has at most $L$ edges, then for every positive integer radius
+\[
+                         p_S\le p_N\le 3(L+2)p_S .
+\]
+In particular the walks have the same recurrence classification. This includes the bounded-degree setting of Hermon [R, Question 1.11]. Jung and Markowsky [J] give special cases. At zero backtracking the criterion in [A] assumes, among other conditions, a cycle in every ball of some fixed radius.
+
+\lead{Proof.} Use the finite ball, stopping on the sphere or at the root. Let $f_{vu}$ be the success probability after arriving at $v$ from $u$. Prescribe one on the sphere and zero at the root. In the interior use (8)--(9) with zero data, using the uniform rule at leaves. This gives zero divergence. On a boundary vertex use the identity
+\[
+            (f_{vu}+f_{uv})/2=f_{vu}-j_{vu}/2 .
+\]
+In the interior the same average equals $U_v-r_v j_{vu}$. Thus the boundary potential is the prescribed value, with half-resistance $1/2$. Interior vertices have their original degrees and half-resistance $1/2-1/d_v$ for $d_v\ge2$, or $1/2$ at leaves. The inward current at the root is $\sum_{v\sim o} f_{vo}=d_o p_N$. This is the effective conductance at unit voltage. For simple walk all half-resistances are $1/2$ and conductance is $d_o p_S$.
+
+Split the edges into chains at boundaries and interior vertices of degree different from two, allowing chains that return to their first endpoint. Each chain has at most $L+2$ edges and resistance between $1/3$ and one in the first network. A flow between the root and the wired sphere is constant along each chain. For the two energies of any such flow $j$ this gives
+\[
+ \frac{1}{3(L+2)}\,E_S(j)\le E_N(j)\le E_S(j).
+\] Minimize over unit flows and take reciprocals.
+
+For either walk the probability of staying forever in a finite ball without returning is zero. Otherwise a reachable finite closed class of arcs would avoid heads at $o$. Column sums one preclude inflow to such a class, but every possible first departure has a predecessor at the root. Hence the limits as $m\to\infty$ are probabilities of no positive return. A zero limit gives certain return for every first neighbor, hence after each subsequent visit as well. A positive limit precludes almost sure infinitely many returns, as in [R, p.~4]. Apply the comparison at every root. \End
+
+\pagehead{A \quad A second proof of the resistance estimate}
+
+Here we prove (2) without invoking the finite checks in \refC. Our local objects are maximal two-connected subgraphs. Chatterjee's blocks instead have two external incidences and may contain cut vertices. Both approaches use short paths to control degrees. We give all the finite tests for this version.
+
+\lead{A.1 \quad The local problem.} Consider a two-connected block on $b$ vertices with distinct ports $x,y$. Give each port one extra incidence and use the resulting degrees in $r$. Charge a unit flow from $x$ to $y$ at each vertex by $r_v$ times its sum of squared incident currents, including one squared unit at each extra incidence. We claim the charge is at most $(\beta-1/2000)b$ except for $K_4$, when $\beta b$ suffices. The internal sum of squares at each port will be at most $1/2$.
+
+Choose a shortest simple cycle through the ports, which exists by two-connectivity. Its two paths have $k$ internal vertices altogether. Let $h=b-2-k$, and let $z$ count edges from ports to vertices outside the cycle. In the direct case $xy$ is an edge and must be one path, since otherwise replacing a path shortens the cycle. In the indirect case $k\ge2$.
+
+\lead{Chords.} Neither path admits a shortcut chord, excluding the direct edge already used. In the indirect case a chord can only join internal positions $i,j$ on different paths, indexed from $x$. For two chords $(i,j),(i',j')$ with $i<i'$ and $j>j'$ we have
+\[
+                           (i'-i)+(j-j')\le2.
+\]
+Otherwise switch paths at those chords. The two new paths follow the prefixes up to $i,j'$ and the opposite suffixes from $j,i'$, saving more than the two edges added while remaining internally disjoint.
+
+A diagonal $i+j$ contains at most two chords, consecutive in the first coordinate if doubled. Consecutive diagonals cannot both be doubled. Indeed if their first indices are $i,i'$ with $i'>i$, compare the first chord on the first diagonal to the last on the second. If $i'\le i$, compare the last on the first to the first on the second. Both comparisons violate the preceding inequality. The $k-1$ diagonals have singleton capacity at the extremes, so for $k\ge3$ there are at most $k-1+\lceil(k-3)/2\rceil=\lfloor3k/2\rfloor-2$ chords. For $k=2$ at most one is possible. Write $m=\lfloor3k/2\rfloor-2$ in the indirect case and $m=0$ in the direct case.
+
+\pagehead{A.2 \quad The finite calculation}
+
+An outside vertex has neighbors spanning at most two steps on either path, since a longer segment could be replaced through that vertex. If it touches both ports then both paths have length at most two. Put $i=1$ in the direct case and $i=2$ otherwise. Thus $z\le h$ except that $z\le2h$ is allowed when $k=i$. The number of contacts with internal path vertices is at most $T=\min(kh,i(3h-z))$, counting each port on both paths in the indirect case and using just the longer path otherwise.
+
+For $s\ge2j$ write $s=aj+l$ with $0\le l<j$ and put
+$F(j,s)=(j-l)r(a)+lr(a+1)$. This is the largest sum of $r$ on $j$ degrees of sum $s$, by concavity. It increases with $s$. Send half a unit along each path. The two ports have degree sum $6+z$ and multiplier $3/2$ each. Internal path vertices have multiplier $1/2$. Hence the charge is at most
+\[
+                  U=(3F(2,6+z)+F(k,2k+2m+T))/2.
+\]
+For $k+h\ge14$, use the tangent $r(d)\le1/10+d/25$ at five, $2m\le3k$, $T\le6h-2z$ and $z\le2h$. This gives
+$U\le0.66+0.15k+0.16h\le(\beta-1/2000)b$.
+
+\lead{Exhaustive test.} For each $i=1,2$ take $i\le k\le13$, $0\le h\le13-k$, and every integer $z$ from zero through $2h$ if $k=i$, through $h$ otherwise. Evaluate $U$ as above. Of 963 cases the only ones with $U>(\beta-1/2000)b$ have $k=i$ and
+\[
+                    (h,z)=(1,2),(2,3),(2,4),(3,5),(3,6).
+\]
+In these cases there are at least $p=k+z-h$ common neighbors. Put $H=1-4/(6+z)$, $L=H+2r(b-1)$ and $P=(p/L+\ind_{i=1}/H)^{-1}$. By concavity $H$ bounds the sum of the port resistances, and $L$ bounds each two-step resistance. Send $P/L$ through each of $p$ common neighbors and $P/H$ directly when $i=1$. This totals one and the charge is at most $H+P$.
+
+In all ten cases the largest current is at most $1/2$, giving the required port bound. Direct substitution gives $H+P\le(\beta-1/2000)b$ except at $(i,h,z)=(1,1,2)$, where $H=1/2$, $P=5/22$. If the common neighbors are nonadjacent all three routes have resistance $1/2$ and equal thirds give charge $2/3$. Otherwise this is exactly $K_4$. The function \emph{certificate} in the accompanying code implements these finite comparisons using fractions.
+
+\pagehead{A.3 \quad Combining the local flows}
+
+Use the block decomposition into bridges and maximal two-connected subgraphs. Along the route from $s$ to $t$ consecutive blocks meet at a cut vertex, with no other overlaps. Each component off the route attaches to just one route vertex. These facts follow by successively splitting at cut vertices and retaining the pieces needed between the terminals. Send a unit through each bridge on the route, use the local flows in the remaining blocks and send zero off the route.
+
+\lead{Joins.} At a bridge next to a two-connected block the extra incidence pays its base charge exactly. At a common port of two two-connected blocks let the internal degrees be $a,b\ge2$ and the corresponding sums of squares $A,B\le1/2$. Before side attachments, merging the two port charges saves
+\[
+\begin{aligned}
+ &r(a+1)(1+A)+r(b+1)(1+B)-r(a+b)(A+B)\\
+ &\qquad\ge 1-\frac{3}{2(a+1)}-\frac{3}{2(b+1)}+\frac1{a+b}\ge\frac14.
+\end{aligned}
+\]
+The first inequality takes $A=B=1/2$ since their coefficients are nonpositive. The expression increases in $a,b$. Thus the saving pays for the duplicated vertex at rate $\beta$ with slack. At a route endpoint a fictitious incidence only overcharges. An endpoint on a bridge alone costs at most $1/2$.
+
+\lead{Attachments.} At a vertex in a two-connected route block of base degree $a$, adding $p$ edges to off-route vertices increases $r$ by $p/[a(a+p)]$. The current multiplier is at most $1/2$ for base degree two, and at most $3/2$ otherwise. Indeed a used nonport has just two equal path currents of magnitude at most $1/2$, and a shared port has multiplier at most one. Thus the added cost is at most $p/8$. Charge the distinct new neighbors once each.
+
+Between two bridges let $t'$ be the number of attached off-route vertices and $p\le t'$ the number of additional incidences. The whole charge is $p/(p+2)\le(1+t')/6$. For $p=1$ simplicity and minimum degree force $t'\ge3$. For $p\ge2$ use $(p+1)(p+2)\ge6p$.
+
+Let $M$ sum the orders of the non-$K_4$ two-connected route blocks, the number of joins of two two-connected blocks, the number of internal vertices between bridges and all off-route vertices. The savings just proved give $R(s,t)\le\beta n-M/2000+1$. Discard route four-cliques meeting a two-connected join, an attachment or a route endpoint. At most two are lost per join, one per off-route vertex and two at the ends. The remaining $q$ cliques are disjoint separating units. Counting vertices gives $n-4q\le8M+10$, allowing two bridge endpoints. This implies (2). \End
+
+\pagehead{B \quad Checks and formal status}
+
+\lead{Small graphs.} The accompanying program uses rational arithmetic throughout. For $n=4,5$ it enumerates every labeled simple graph and discards those of minimum degree below two and the cycles. At these orders the remaining graphs are connected. It solves one representative of every orbit under all vertex permutations. The three maxima in each row are taken separately.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{crrccc}
+\hline
+ $n$ & Labeled graphs & Classes & $M_E$ & $M_V$ & $\max(\KV-\KT)$\\
+\hline
+ 4 & 7 & 2 & $133/12$ & $7/4$ & $1/150$\\
+ 5 & 241 & 10 & $367/20$ & $13/5$ & $5/216$\\
+\hline
+\end{tabular}
+\end{center}
+
+For each target arc the program removes that state and solves $(I-P_{\rm killed})h=\ind$ on the remaining arcs. The average agrees with $\tr Z-1$. For each target vertex it kills all incoming arcs. The resulting means and both traces agree with separate current and potential equations, including (10), (11) and (13). Further examples include a chain with a subdivision between units and the ordered-pair exception in Section 8.
+
+\lead{Independent checks of the constants.} Solving the four-vertex network with one terminal grounded gives $5/22$. Solving the absorbing arc equations after entry gives transmission probability $11/19$, in agreement with \refC, Lemma 7, since
+\[
+       19/11-1=8/11,\qquad (8/11)/4=2/11,\qquad
+       (2/11)(1/3)(2/3)^2/8=1/297.
+\]
+Among 249 labeled two-connected blocks of orders three through five with fixed distinct ports, only $K_4$ achieves $2/11$ per vertex. A finite boundary example with a leaf gives $p_S=17/58$ and $p_N=17/24$ by both arc equations and conductances. Only the 963-case calculation and its replacement flows enter the alternative proof in Appendix A. None of these tests certifies the asymptotic arguments.
+
+\lead{Lean.} No theorem in this paper has a formal proof, and no Lean files are included. All asymptotic statements are proved only on paper.
+
+\lead{Authorship.} dIHlHIb. Written by AI. No human expert has reviewed the paper or the verification code.
+
+\pagehead{References}
+
+\hypertarget{C}{\lead{[C]}} Sourin Chatterjee.
+\href{https://www.alphaxiv.org/abs/2612.nonbacktracking-kemeny-constant-extremal-graphs}{\emph{The Largest Non-Backtracking Kemeny Constant Is Asymptotic to $n^3/297$}}.
+\href{https://www.alphaxiv.org/abs/2612.nonbacktracking-kemeny-constant-extremal-graphs.pdf}{alphaXiv, v1, 27 December 2026}. Theorems 2 and 4 on p.~2, Theorem 8 on p.~4, Lemma 19 on p.~9, upper and lower bounds on pp.~10--12, stability and open problems on pp.~12--13.
+
+\hypertarget{H}{\lead{[H]}} Zixuan He.
+\href{https://worldresearchstate.com/research/papers/WRS-P007923/v/1/}{\emph{Extremal Kemeny Times on Simple Graphs for Ordinary and Nonbacktracking Walks}}. WRS-P007923, version 1.0, 12 December 2026. Theorems 2--3, pp.~4--6 and Appendices A--C.
+
+\lead{[L]} W. Li, W. Sun and Y. Yang.
+\emph{Extremal problems for nonbacktracking Kemeny's constant}.
+\href{https://arxiv.org/abs/2612.12817v1}{arXiv:2612.12817v1}, 2026. See \S2.2 and \S6, p.~22.
+
+\lead{[E]} J. Breen, N. Faught, C. Glover, M. Kempton, A. Knudson and A. Oveson.
+\href{https://arxiv.org/abs/2203.12049}{\emph{Kemeny's constant for non-backtracking random walks}}. Random Structures \& Algorithms 63 (2023), 343--363.
+
+\lead{[B]} J. Breen, M. Kempton, A. Knudson and M. Shumway.
+\emph{On defining Kemeny's constant for non-backtracking random walks}.
+\href{https://arxiv.org/abs/2510.06650v1}{arXiv:2510.06650v1}, 2025. Definitions 3.1 and 3.6, Questions 3 and 4 on p.~25.
+
+\lead{[N]} R. M. Neal.
+\emph{Improving Asymptotic Variance of MCMC Estimators. Non-reversible Chains are Better}.
+\href{https://arxiv.org/abs/math/0407281}{arXiv:math/0407281}, 2004. Theorem 2.
+
+\lead{[O]} The Omega Institute.
+\href{https://github.com/the-omega-institute/trureturing/issues/35416}{Breen et al.\ Question 2 on non-backtracking Kemeny equality}. Return-time energy identity, public issue 35416 and \href{https://github.com/the-omega-institute/trureturing/pull/35565}{associated proof}, 2026.
+
+\lead{[R]} J. Hermon. \emph{Reversibility of the non-backtracking random walk}.
+\href{https://arxiv.org/abs/1707.01601v2}{arXiv:1707.01601v2}. Condition (1) on p.~4 and Question 1.11 on p.~7.
+
+\lead{[J]} P. Jung and G. Markowsky.
+\emph{Remarks on the recurrence and transience of non-backtracking random walks}.
+\href{https://arxiv.org/abs/1905.07863}{arXiv:1905.07863}. Propositions 2--3.
+
+\lead{[A]} L. Avena, G. Bet, L. Schroeder and C. Stegehuis.
+\emph{Node2vec or triangle-biased random walks. Stationarity, regularity \& recurrence}.
+\href{https://arxiv.org/abs/2604.13681}{arXiv:2604.13681}, 2026. Theorem 3.10.
+\end{document}

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript when using these results. Written by AI. No human expert has reviewed this work."
+title: "Quadratic error and stability for nonbacktracking Kemeny maxima"
+type: software
+authors:
+  - name: "dIHlHIb"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Quadratic error and stability for nonbacktracking Kemeny maxima"
+  authors:
+    - name: "dIHlHIb"
+  year: 2026
+  license: CC-BY-4.0
