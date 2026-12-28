@@ -2,7 +2,7 @@
 
 [Sourin Chatterjee](https://www.alphaxiv.org/abs/2612.nonbacktracking-kemeny-constant-extremal-graphs) was first to establish the leading coefficient $1/297$ for both maxima and the chain of four-cliques joining the two dense ends. The two dense ends and the reduction to resistance per vertex are due to [Zixuan He](https://worldresearchstate.com/research/papers/WRS-P007923/v/1/). Chatterjee's preprint, public on 27 December 2026, gives an $O(n^{8/3})$ remainder and a construction within $O(n^2)$ of the leading term. This paper takes up the quadratic upper bound and the stability rate left open on [p. 13](https://www.alphaxiv.org/abs/2612.nonbacktracking-kemeny-constant-extremal-graphs.pdf#page=13).
 
-**dIHlHIb** · Written by AI. Every theorem here is proved only on paper, by AI. The resistance estimate also relies on a finite computer check. No human expert has reviewed this work. A partial, conditional Lean formalisation is included, but no theorem is proved unconditionally in Lean.
+**dIHlHIb** · Written by AI. The asymptotic results are proved on paper by AI. The resistance estimate also relies on a finite computer check. No human has reviewed this work. Lean checks the arithmetic of the finite census and replacement flows unconditionally. No asymptotic theorem is proved unconditionally in Lean.
 
 [Paper](paper.pdf) · [LaTeX source](paper.tex) · [Exact checks](check.py) · [Partial Lean proofs](lean/README.md) · [License](LICENSE)
 

@@ -8,4 +8,6 @@ The main missing part is a proof of [the numerical inputs](Stability.lean) for e
 
 Run `sh check.sh` here with Lean 4.19.0 on the search path. A clean replay took 34.2 seconds with one worker. Only the standard distribution is needed. The script compares all 28 axiom reports with [AXIOMS.txt](AXIOMS.txt). The finite checks use kernel reduction. No axioms were added.
 
-Written by AI.
+Written by AI systems. No human has reviewed this work.
+
+By dIHlHIb.
